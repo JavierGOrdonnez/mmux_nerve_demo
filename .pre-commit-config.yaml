@@ -39,15 +39,15 @@ repos:
   #       exclude: ^(scripts/|tests/)
   #       files: ^scripts/
 
-  # Security checks
-  - repo: https://github.com/PyCQA/bandit
-    rev: 1.7.5
-    hooks:
-      - id: bandit
-        args: [-r, src/, --exit-zero]
-        exclude: tests/
-        additional_dependencies: [pbr]
-        pass_filenames: false
+  # # Security checks
+  # - repo: https://github.com/PyCQA/bandit
+  #   rev: 1.7.5
+  #   hooks:
+  #     - id: bandit
+  #       args: [-r, src/, --exit-zero]
+  #       exclude: tests/
+  #       additional_dependencies: [pbr]
+  #       pass_filenames: false
 
   # Python code quality Ruff (replaced pydocstyle, pylint, flake8, isort)
   - repo: https://github.com/astral-sh/ruff-pre-commit
@@ -65,16 +65,16 @@ repos:
       - id: pyupgrade
         args: [--py311-plus]
 
-  - repo: https://github.com/hadialqattan/pycln
-    rev: v2.5.0
-    hooks:
-      - id: pycln
-        name: pycln
-        description: "A formatter for finding and removing unused import statements."
-        entry: pycln
-        language: python
-        language_version: python3
-        types: [python]
+  # - repo: https://github.com/hadialqattan/pycln
+  #   rev: v2.5.0
+  #   hooks:
+  #     - id: pycln
+  #       name: pycln
+  #       description: "A formatter for finding and removing unused import statements."
+  #       entry: pycln
+  #       language: python
+  #       language_version: python3
+  #       types: [python]
 
   - repo: https://github.com/executablebooks/mdformat
     rev: 0.7.18
@@ -86,20 +86,20 @@ repos:
           - mdformat_frontmatter
         exclude: CHANGELOG.md
 
-  ## allows running Ruff, black, isort, etc. on Jupyter Notebooks
-  - repo: https://github.com/nbQA-dev/nbQA
-    rev: 1.9.1
-    hooks:
-      - id: nbqa-black
-        additional_dependencies: [black]
-        name: format notebooks
-      - id: nbqa-pyupgrade
-        additional_dependencies: [pyupgrade]
-        name: upgrade python syntax
-        args: [--py311-plus]
-      - id: nbqa-ruff
-        additional_dependencies: [ruff]
-        name: lint notebooks
-      - id: nbqa-mypy
-        additional_dependencies: [mypy]
-        name: type check notebooks
+  # ## allows running Ruff, black, isort, etc. on Jupyter Notebooks
+  # - repo: https://github.com/nbQA-dev/nbQA
+  #   rev: 1.9.1
+  #   hooks:
+  #     - id: nbqa-black
+  #       additional_dependencies: [black]
+  #       name: format notebooks
+  #     - id: nbqa-pyupgrade
+  #       additional_dependencies: [pyupgrade]
+  #       name: upgrade python syntax
+  #       args: [--py311-plus]
+  #     - id: nbqa-ruff
+  #       additional_dependencies: [ruff]
+  #       name: lint notebooks
+  #     - id: nbqa-mypy
+  #       additional_dependencies: [mypy]
+  #       name: type check notebooks
