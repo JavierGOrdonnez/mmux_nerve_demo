@@ -455,9 +455,6 @@ def ExtractThresholdsInfo(sim):
     titration_evaluator.Inputs[0].Connect(results["Titration Sensor"]["Titration"])
     titration_evaluator.Update(0)
     tf = list(titration_evaluator.TitrationFactor)  # titration factor
-    tl = list(titration_evaluator.LocationOfFirstSpike)  # section of the first spike
-    ts = list(titration_evaluator.TimeOfFirstSpike)  # latency, in [ms]
-    nnames = list(titration_evaluator.NeuronName)  # name of the neuron spiking
 
     return tf
 
@@ -556,7 +553,6 @@ def CreatesNeuroCache(axonlist, pulse_duration):
     automatic_axon_neuron_settings.Temperature = 37
 
     # Neuron Settings
-    diams = []
     for axon in axonlist:
         sim.Add(automatic_axon_neuron_settings, [axon])
 
@@ -645,7 +641,7 @@ def Create_Axon_Distribution():
             L1 = L * np.random.normal(1, 0.025)
             x = p[0]
             y = p[1]
-            z = p[2]
+            _ = p[2]
             a = s4l.model.CreateSpline(
                 [Vec3(x, y, z0 - 0.5 * L1), Vec3(x, y, z0 + 0.5 * L1)]
             )
@@ -772,6 +768,7 @@ output_values = {
     "number_11": float(shannon5),
     "number_12": float(shannon50),
 }
+
 print(output_values)
 output_values_path = pl.Path(output_folder / "values.json")
 output_values_path.write_text(json.dumps(output_values))
