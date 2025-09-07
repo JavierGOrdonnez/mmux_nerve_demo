@@ -2,7 +2,6 @@ import json
 import os
 import pathlib as pl
 
-#!/usr/bin/env python
 import time
 from pathlib import Path
 
